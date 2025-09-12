@@ -52,8 +52,9 @@ class EnvironmentLight(torch.nn.Module):
         
     def build_mips(self, cutoff=0.99):
         # Only rebuild if the base cubemap has changed.
-        if self.specular is not None and self.specular[0].shape == self.base.shape:
-             return
+        
+        # if self.specular is not None and self.specular[0].shape == self.base.shape: # cause 
+        #      return
 
         # PBR MOD FIX: Re-implementing MIP generation to match GaussianShader's robust approach.
         

@@ -46,10 +46,10 @@ class ParamGroup:
 
 class ModelParams(ParamGroup): 
     def __init__(self, parser, sentinel=False):
-        self.sh_degree = 3
+        self.sh_degree = 2
         self._source_path = ""
         self._model_path = ""
-        self._images = "images"
+        self._images = "images" 
         self._resolution = -1
         self._white_background = False
         self.data_device = "cuda"
@@ -92,6 +92,10 @@ class OptimizationParams(ParamGroup):
         self.densify_from_iter = 500
         self.densify_until_iter = 15_000
         self.densify_grad_threshold = 0.0002
+        
+        # PBR MOD: Add a learning rate for the environment light
+        self.light_lr = 0.00001
+                
         super().__init__(parser, "Optimization Parameters")
 
 def get_combined_args(parser : ArgumentParser):
